@@ -1,0 +1,67 @@
+﻿@model CrudAppUsingADO.Models.Wish
+
+@{
+    ViewData["Title"] = "Edit Wish";
+}
+
+<div class="card shadow p-4 mx-auto mt-4" style="max-width: 700px;">
+    <h3 class="mb-4 text-primary">
+        Edit Wish
+    </h3>
+
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- Hidden ID Field -->
+        <input type="hidden" asp-for="Id" />
+
+        <!-- Title -->
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <!-- Due Date -->
+        <div class="mb-3">
+            <label asp-for="DueDate" class="form-label"></label>
+            <input asp-for="DueDate" class="form-control" type="date" />
+            <span asp-validation-for="DueDate" class="text-danger"></span>
+        </div>
+
+       <!-- Status Dropdown -->
+<div class="mb-4">
+    <label asp-for="Status" class="form-label"></label>
+    <select asp-for="Status" class="form-select">
+        <option value="">-- Select Status --</option>
+        <option value="1" selected="@(Model.Status == 1)">Pending</option>
+        <option value="2" selected="@(Model.Status == 2)">In Progress</option>
+        <option value="3" selected="@(Model.Status == 3)">Done</option>
+    </select>
+    <span asp-validation-for="Status" class="text-danger"></span>
+</div>
+
+
+
+        <!-- Submit and Back Buttons -->
+        <div class="d-flex justify-content-between">
+            <a asp-action="List" class="btn btn-secondary">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+            <button type="submit" class="btn btn-success">
+                <i class="fa-solid fa-floppy-disk"></i> Save
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

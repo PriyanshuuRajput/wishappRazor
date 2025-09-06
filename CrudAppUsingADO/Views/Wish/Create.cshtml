@@ -1,0 +1,61 @@
+﻿@model CrudAppUsingADO.Models.Wish
+
+@{
+    ViewData["Title"] = "Create Wish";
+}
+
+<div class="card shadow p-4 mx-auto mt-4" style="max-width: 700px;">
+    <h3 class="mb-4 text-primary">
+        Add New Wish
+    </h3>
+
+    @if (TempData["msg"] != null)
+    {
+        <div class="alert alert-info">@TempData["msg"]</div>
+    }
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label fw-semibold">Title<span class="text-danger">*</span></label>
+            <input asp-for="Title" class="form-control" placeholder="Enter wish title..." maxlength="50" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label fw-semibold">Description<span class="text-danger">*</span></label>
+            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter description..."></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="DueDate" class="form-label fw-semibold">Due Date<span class="text-danger">*</span></label>
+            <input asp-for="DueDate" type="date" class="form-control" />
+            <span asp-validation-for="DueDate" class="text-danger"></span>
+        </div>
+
+        <div class="mb-4">
+            <label asp-for="Status" class="form-label fw-semibold">Status<span class="text-danger">*</span></label>
+            <select asp-for="Status" class="form-select">
+                <option value="1">Pending</option>
+                <option value="2">In Progress</option>
+                <option value="3">Done</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <a asp-action="List" class="btn btn-secondary">
+                <i class="fa-solid fa-arrow-left"></i> Cancel
+            </a>
+            <button type="submit" class="btn btn-success">
+                <i class="fa-solid fa-check"></i> Save
+            </button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

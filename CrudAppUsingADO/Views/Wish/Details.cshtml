@@ -1,0 +1,63 @@
+﻿@model CrudAppUsingADO.Models.Wish
+
+
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<div class="card shadow p-4 mx-auto mt-4" style="max-width: 700px;">
+    <h3 class="mb-4 text-primary">
+        Details
+    </h3>
+
+<div>
+    <h4>Wish</h4>
+    <hr/>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Id)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Id)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Title)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Title)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Description)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Description)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.DueDate)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.DueDate)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Status)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Status)
+        </dd>
+    </dl>
+</div>
+ <div class="d-flex justify-content-between">
+            <a asp-action="List" class="btn btn-secondary">
+                <i class="fa-solid fa-arrow-left"></i> Back 
+            </a>
+            <div>
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="fa-solid fa-pen-to-square"></i> Edit
+        </a>
+        <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+            <i class="fa-solid fa-trash"></i> Delete
+        </a>
+    </div>
+</div>
+
